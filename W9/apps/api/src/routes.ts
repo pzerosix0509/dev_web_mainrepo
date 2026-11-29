@@ -6,7 +6,7 @@ import { pipeline } from 'node:stream/promises';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { cacheGet, cacheSet } from './cache.js';
-import { limits } from './config.js';
+import { config, limits } from './config.js';
 import { prisma } from './db.js';
 import { UploadError } from './errors.js';
 import { addEventClient } from './events.js';
@@ -102,7 +102,7 @@ export async function registerRoutes(app: FastifyInstance) {
   app.post('/api/photos/:id/edits', async (request, reply) => {
     const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
     const input = editSchema.parse(request.body);
-    const source = await loadOriginal(id);
+    const source = await loadOriginal(id, 'current');
     if (!source) return reply.code(404).send({ code: 'PHOTO_NOT_FOUND' });
     try {
       const processed = await processEdit(source.body, input);
@@ -131,6 +131,7 @@ export async function registerRoutes(app: FastifyInstance) {
       'Cache-Control': 'no-cache, no-transform',
       Connection: 'keep-alive',
       'X-Accel-Buffering': 'no',
+      'Access-Control-Allow-Origin': config.WEB_ORIGIN,
     });
     reply.raw.write(': connected\n\n');
     const remove = addEventClient(reply);

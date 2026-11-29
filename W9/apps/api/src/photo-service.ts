@@ -121,13 +121,16 @@ export async function publishVersion(photoId: string, expectedVersion: number, p
   }
 }
 
-export async function loadOriginal(photoId: string) {
+export async function loadOriginal(photoId: string, target: 'first' | 'current' = 'first') {
   const photo = await prisma.photo.findFirst({
     where: { id: photoId, status: 'READY' },
-    include: { versions: { orderBy: { version: 'asc' }, take: 1 } },
+    include: { versions: { orderBy: { version: 'asc' } } },
   });
-  const original = photo?.versions[0];
-  if (!photo || !original) return null;
+  if (!photo) return null;
+  const original = target === 'current'
+    ? photo.versions.find((item) => item.version === photo.currentVersion) ?? photo.versions[0]
+    : photo.versions[0];
+  if (!original) return null;
   const object = await getObject(original.normalizedOriginalKey);
   return { photo, body: Buffer.from(await object.Body!.transformToByteArray()) };
 }
