@@ -119,9 +119,14 @@ export async function registerRoutes(app: FastifyInstance) {
     const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
     const source = await loadOriginal(id);
     if (!source) return reply.code(404).send({ code: 'PHOTO_NOT_FOUND' });
-    const processed = await processEdit(source.body, { rotation: 0, flipHorizontal: false });
-    await publishVersion(id, source.photo.currentVersion, processed);
-    return reply.code(202).send({ photoId: id, version: source.photo.currentVersion + 1 });
+    try {
+      const processed = await processEdit(source.body, { rotation: 0, flipHorizontal: false });
+      await publishVersion(id, source.photo.currentVersion, processed);
+      return reply.code(202).send({ photoId: id, version: source.photo.currentVersion + 1 });
+    } catch (error) {
+      if (error instanceof Error && error.message === 'VERSION_CONFLICT') return reply.code(409).send({ code: 'VERSION_CONFLICT' });
+      throw error;
+    }
   });
 
   app.get('/api/events', async (request, reply) => {

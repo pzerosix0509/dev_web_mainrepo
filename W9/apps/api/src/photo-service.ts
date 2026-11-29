@@ -18,13 +18,15 @@ async function compensate(keys: string[], cause: unknown): Promise<void> {
 }
 
 async function uploadProcessed(photoId: string, version: number, processed: ProcessedImage) {
+  const attemptId = randomUUID();
+  const basePrefix = `photos/${photoId}/v${version}/${attemptId}`;
   const uploaded: string[] = [];
   const records: Array<{ kind: 'THUMB' | 'MEDIUM' | 'LARGE' | 'PREVIEW' | 'TILE'; storageKey: string; mimeType: string; width: number; height: number; byteSize: number; checksum: string; tileLevel?: number; tileX?: number; tileY?: number }> = [];
   let originalKey = '';
   let manifestKey: string | null = null;
   try {
     for (const file of processed.files) {
-      const key = `photos/${photoId}/v${version}/${file.suffix}`;
+      const key = `${basePrefix}/${file.suffix}`;
       await putObject(key, file.body, file.mimeType);
       uploaded.push(key);
       if (file.kind === 'ORIGINAL') originalKey = key;
@@ -39,11 +41,11 @@ async function uploadProcessed(photoId: string, version: number, processed: Proc
       });
     }
     if (processed.deepZoom) {
-      manifestKey = `photos/${photoId}/v${version}/manifest.json`;
+      manifestKey = `${basePrefix}/manifest.json`;
       await putObject(manifestKey, processed.deepZoom.manifest, 'application/json');
       uploaded.push(manifestKey);
       for (const tile of processed.deepZoom.tiles) {
-        const storageKey = `photos/${photoId}/v${version}/tiles/${tile.path}`;
+        const storageKey = `${basePrefix}/tiles/${tile.path}`;
         await putObject(storageKey, tile.body, 'image/webp');
         uploaded.push(storageKey);
         records.push({ kind: 'TILE', storageKey, mimeType: 'image/webp', width: tile.width, height: tile.height, byteSize: tile.body.length, checksum: tile.checksum, tileLevel: tile.level, tileX: tile.x, tileY: tile.y });
@@ -87,6 +89,7 @@ export async function createPhoto(originalName: string, processed: ProcessedImag
     return photo;
   } catch (error) {
     await compensate(objects.uploaded, error);
+    if ((error as { code?: string })?.code === 'P2002') throw new Error('VERSION_CONFLICT');
     throw error;
   }
 }
@@ -117,6 +120,7 @@ export async function publishVersion(photoId: string, expectedVersion: number, p
     return version;
   } catch (error) {
     await compensate(objects.uploaded, error);
+    if ((error as { code?: string })?.code === 'P2002') throw new Error('VERSION_CONFLICT');
     throw error;
   }
 }
