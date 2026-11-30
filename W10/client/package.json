@@ -1,0 +1,20 @@
+{
+  "name": "client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-router-dom": "7.9.5",
+    "@tanstack/react-query": "5.90.7",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "@tiptap/core": "3.35.1",
+    "vite": "7.2.2",
+    "@vitejs/plugin-react": "5.1.0",
+    "lucide-react": "0.552.0"
+  }
+}

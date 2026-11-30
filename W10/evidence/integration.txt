@@ -1,0 +1,15 @@
+
+> integration
+> vitest run tests/integration.test.ts
+
+
+ RUN  v3.2.4 D:/Code_lab/WEB/W10
+
+ ✓ tests/integration.test.ts (6 tests) 1099ms
+   ✓ xóa sai phiên, lỗi xóa, retry cleanup và TTL  300ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  11:00:09
+   Duration  2.57s (transform 155ms, setup 0ms, collect 784ms, tests 1.10s, environment 0ms, prepare 253ms)
+

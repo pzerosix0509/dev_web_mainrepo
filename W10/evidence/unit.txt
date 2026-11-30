@@ -1,0 +1,15 @@
+
+> test
+> vitest run tests/unit.test.ts
+
+
+ RUN  v3.2.4 D:/Code_lab/WEB/W10
+
+ ✓ tests/unit.test.ts (8 tests) 379ms
+   ✓ Ảnh > ảnh dọc không upscale, dùng chiều rộng thật  332ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  11:00:05
+   Duration  2.07s (transform 133ms, setup 0ms, collect 941ms, tests 379ms, environment 0ms, prepare 265ms)
+

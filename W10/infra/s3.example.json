@@ -1,0 +1,33 @@
+{
+  "identities": [
+    {
+      "name": "local-admin",
+      "credentials": [
+        {
+          "accessKey": "example-admin",
+          "secretKey": "replace-admin-secret"
+        }
+      ],
+      "actions": [
+        "Admin",
+        "Read",
+        "Write",
+        "List"
+      ]
+    },
+    {
+      "name": "chat",
+      "credentials": [
+        {
+          "accessKey": "example-chat",
+          "secretKey": "replace-chat-secret"
+        }
+      ],
+      "actions": [
+        "Read:chat-attachments",
+        "Write:chat-attachments",
+        "List:chat-attachments"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+
+> protocol
+> vitest run tests/protocol.test.ts
+
+
+ RUN  v3.2.4 D:/Code_lab/WEB/W10
+
+stdout | tests/protocol.test.ts > từ chối file và media pending, gửi ảnh và đối chiếu DB
+Bằng chứng {"messageId":"fa5ea971-6f28-45f9-844b-45b4d13c3ffb","roomSeq":"79","attachmentId":"bd7ad21b-2b04-4a46-afaf-487d33181e87","objectKey":"chat/bd7ad21b-2b04-4a46-afaf-487d33181e87/w32.webp","bytes":80}
+
+ ✓ tests/protocol.test.ts (2 tests) 317ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:00:14
+   Duration  1.57s (transform 108ms, setup 0ms, collect 317ms, tests 317ms, environment 0ms, prepare 340ms)
+
