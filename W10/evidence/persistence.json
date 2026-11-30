@@ -1,0 +1,138 @@
+{
+  "before": {
+    "id": "2a0701da-9ac1-47f5-8e51-74afcf406458",
+    "room_seq": "1",
+    "body_json": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Kiểm tra lưu bền 0b5c5e90",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "attachment_id": "b2cbb3d9-f924-40ea-9c8b-17520f2a150f",
+    "object_key": "chat/b2cbb3d9-f924-40ea-9c8b-17520f2a150f/w120.webp",
+    "byte_size": 140,
+    "sha256": "5072902bc9ec173171c4cb39ea9dc4fd62cb02dd6199cf51b7153de72750bdcf"
+  },
+  "after": {
+    "id": "2a0701da-9ac1-47f5-8e51-74afcf406458",
+    "room_seq": "1",
+    "body_json": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Kiểm tra lưu bền 0b5c5e90",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "attachment_id": "b2cbb3d9-f924-40ea-9c8b-17520f2a150f",
+    "object_key": "chat/b2cbb3d9-f924-40ea-9c8b-17520f2a150f/w120.webp",
+    "byte_size": 140,
+    "sha256": "5072902bc9ec173171c4cb39ea9dc4fd62cb02dd6199cf51b7153de72750bdcf"
+  },
+  "records": [
+    {
+      "path": "/api/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/guest-sessions",
+      "status": 200
+    },
+    {
+      "direction": "sent",
+      "event": "auth"
+    },
+    {
+      "direction": "received",
+      "event": "auth.ok"
+    },
+    {
+      "direction": "sent",
+      "event": "room.join"
+    },
+    {
+      "direction": "received",
+      "event": "room.joined"
+    },
+    {
+      "path": "/api/rooms/e13d0141-00f6-4fd3-8591-712fe6e3354d/messages",
+      "status": 200
+    },
+    {
+      "path": "/api/rooms/e13d0141-00f6-4fd3-8591-712fe6e3354d/attachments",
+      "status": 200
+    },
+    {
+      "direction": "sent",
+      "event": "message.send",
+      "clientMessageId": "b1c413f8-0fc9-46b2-9354-54497b67ac10"
+    },
+    {
+      "direction": "received",
+      "event": "message.ack",
+      "id": "2a0701da-9ac1-47f5-8e51-74afcf406458"
+    },
+    {
+      "path": "/media/attachments/b2cbb3d9-f924-40ea-9c8b-17520f2a150f/w120",
+      "status": 200
+    },
+    {
+      "direction": "sent",
+      "event": "auth"
+    },
+    {
+      "direction": "received",
+      "event": "auth.ok"
+    },
+    {
+      "direction": "sent",
+      "event": "room.join"
+    },
+    {
+      "direction": "received",
+      "event": "room.joined"
+    },
+    {
+      "path": "/api/rooms",
+      "status": 200
+    },
+    {
+      "direction": "sent",
+      "event": "auth"
+    },
+    {
+      "direction": "received",
+      "event": "auth.ok"
+    },
+    {
+      "direction": "sent",
+      "event": "room.join"
+    },
+    {
+      "direction": "received",
+      "event": "room.joined"
+    },
+    {
+      "path": "/api/rooms/e13d0141-00f6-4fd3-8591-712fe6e3354d/messages",
+      "status": 200
+    },
+    {
+      "path": "/media/attachments/b2cbb3d9-f924-40ea-9c8b-17520f2a150f/w120",
+      "status": 200
+    }
+  ]
+}

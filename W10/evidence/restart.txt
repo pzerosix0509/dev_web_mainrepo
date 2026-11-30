@@ -1,0 +1,1 @@
+PASS: backend, PostgreSQL và SeaweedFS đã restart; messageId, JSON, object key, byte size và SHA-256 khớp.

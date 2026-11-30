@@ -1,0 +1,46 @@
+
+Running 5 tests using 1 worker
+
+  x  1 tests\chat.e2e.ts:12:1 › ba tab, cách ly, đổi phòng, reload và reconnect (36.9s)
+  ok 2 tests\faults.e2e.ts:45:1 › rollback hiển thị tại bong bóng, retry sau restart và mất ACK sau commit (11.3s)
+  ok 3 tests\features.e2e.ts:17:1 › bản nháp, lỗi ảnh, rich text và ảnh dọc qua reload (12.1s)
+  ok 4 tests\features.e2e.ts:59:1 › mobile chọn phòng bằng bàn phím và quay lại (781ms)
+  ok 5 tests\features.e2e.ts:73:1 › phân trang 65 tin, giữ vị trí và chỉ báo tin mới (1.6s)
+
+
+  1) tests\chat.e2e.ts:12:1 › ba tab, cách ly, đổi phòng, reload và reconnect ──────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByText('Kiểm tra 803736f3-b441-4659-a3cb-17de3c6d89ba bù', { exact: true })
+    Expected: [32m1[39m
+    Received: [31m0[39m
+    Timeout:  30000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 30000ms[22m
+    [2m  - waiting for getByText('Kiểm tra 803736f3-b441-4659-a3cb-17de3c6d89ba bù', { exact: true })[22m
+    [2m    33 × locator resolved to 0 elements[22m
+    [2m       - unexpected value "0"[22m
+
+
+      67 |     await contexts[1].setOffline(false);
+      68 |     await b.bringToFront();
+    > 69 |     await expect(b.getByText(next, { exact: true })).toHaveCount(1, {
+         |                                                      ^
+      70 |       timeout: 30000,
+      71 |     });
+      72 |     expect(history.some((path) => path.includes("afterSeq="))).toBe(true);
+        at D:\Code_lab\WEB\W10\tests\chat.e2e.ts:69:54
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\tests-chat.e2e.ts-ba-tab-c-da31a-i-phòng-reload-và-reconnect\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\tests-chat.e2e.ts-ba-tab-c-da31a-i-phòng-reload-và-reconnect\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\chat.e2e.ts:12:1 › ba tab, cách ly, đổi phòng, reload và reconnect ───────────────────────
+  4 passed (1.1m)

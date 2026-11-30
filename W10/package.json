@@ -1,0 +1,39 @@
+{
+  "name": "w10-chat",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
+    "migrate": "tsx server/migrate.ts",
+    "storage": "tsx server/storage-cli.ts",
+    "build": "tsc --noEmit && vite build client --config client/vite.config.ts",
+    "start": "tsx server/main.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint server client/src tests scripts",
+    "test": "vitest run tests/unit.test.ts",
+    "integration": "vitest run tests/integration.test.ts",
+    "e2e": "playwright test",
+    "fixtures": "tsx scripts/fixtures.ts",
+    "protocol": "vitest run tests/protocol.test.ts",
+    "persist": "tsx scripts/persist-native.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.19.0",
+    "@types/pg": "8.15.6",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@types/ws": "8.18.1",
+    "concurrently": "9.2.1",
+    "eslint": "9.39.1",
+    "prettier": "3.6.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.46.4",
+    "vitest": "3.2.4"
+  }
+}
